@@ -1,0 +1,1862 @@
+/* ==========================================================================
+   TMĐT 2026 — Cinema-Grade Scrollytelling & 3D Interactive Year-End Review
+   Art Direction: Deep Obsidian (#0A0B0E) · Studio White (#F3F3EF) · Signal Orange (#FF5200)
+   ========================================================================== */
+
+:root {
+  --bg-dark: #0a0b0e;
+  --bg-dark-2: #12151c;
+  --bg-dark-3: #1b202b;
+  --bg-blueprint: #0b1018;
+  --bg-light: #f3f3ef;
+  --bg-light-2: #e7e7e0;
+  --bg-white: #ffffff;
+  --orange: #ff5200;
+  --orange-glow: #ff6e26;
+  --orange-deep: #c93d00;
+  --ink-dark: #0c0e12;
+  --ink-muted: #5b6370;
+  --ink-light: #f5f5f1;
+  --ink-light-muted: #98a1b3;
+  --line-dark: rgba(255, 255, 255, 0.11);
+  --line-light: rgba(12, 14, 18, 0.12);
+  --font-display: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-dark);
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3.5vw, 48px);
+}
+
+/* Global Top Scroll-Progress Laser Bar */
+.scroll-laser {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), #ff8a3d);
+  box-shadow: 0 0 14px rgba(255, 82, 0, 0.75);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 120;
+  pointer-events: none;
+}
+
+/* Smooth SVG Halo Pulse for Active Chart Node */
+@keyframes node-pulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Interactive 3D tilt & spotlight on KPI cards */
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.kpi-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 82, 0, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.kpi-card:hover::after {
+  opacity: 1;
+}
+
+.kpi-card[data-active="true"]::after {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 65%);
+}
+
+/* Sticky left orange column on desktop for split projects */
+@media (min-width: 1081px) {
+  .split-left {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+/* Hover elevation on 2027 roadmap cards & diary cards */
+.road-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.road-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+}
+
+.diary-card {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.diary-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+}
+
+.ch-fill {
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   UPGRADE 1: CUSTOM INTERACTIVE SIGNAL-ORANGE CURSOR
+   ========================================================================== */
+.fx-cursor-dot,
+.fx-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.fx-cursor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.fx-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 82, 0, 0.85);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+  transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.fx-cursor-ring.is-hover {
+  width: 58px;
+  height: 58px;
+  background-color: rgba(255, 82, 0, 0.92);
+  border-color: var(--orange);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .fx-cursor-dot,
+  .fx-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   UPGRADE 3: SPLIT-TEXT LINE MASK REVEAL
+   ========================================================================== */
+.split-line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.split-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   UPGRADE 5: THREE.JS 3D 5-CHANNEL TOWER STAGE
+   ========================================================================== */
+.ch-3d-stage {
+  position: relative;
+  height: 340px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #171e2b 0%, #0a0b0e 78%);
+  border: 1px solid var(--line-light);
+  margin-bottom: 28px;
+}
+
+#webgl-channels {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#webgl-channels:active {
+  cursor: grabbing;
+}
+
+.ch-3d-hud {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  color: var(--ink-light);
+  font-size: 0.8rem;
+}
+
+.ch-3d-hint {
+  font-family: var(--font-mono);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-light-muted);
+}
+
+.ch-3d-labels {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ch-3d-pill {
+  background: rgba(12, 14, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 6px 8px;
+  text-align: center;
+  color: #fff;
+  font-size: 0.74rem;
+}
+
+.ch-3d-pill strong {
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--orange-glow);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   UPGRADE 6: HORIZONTAL SCROLL 12-MONTH WORK DIARY FILMSTRIP
+   ========================================================================== */
+.diary-h-section {
+  background: var(--bg-dark);
+  color: var(--ink-light);
+  overflow: hidden;
+  border-top: 1px solid var(--line-dark);
+}
+
+.diary-h-pin {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 84px 48px;
+}
+
+.diary-h-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.diary-h-counter {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.diary-h-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.diary-h-track {
+  display: flex;
+  gap: 22px;
+  padding-inline: clamp(18px, 3.5vw, 48px);
+  width: max-content;
+  will-change: transform;
+}
+
+.diary-film-card {
+  width: 340px;
+  flex: 0 0 340px;
+  background: var(--bg-dark-2);
+  border: 1px solid var(--line-dark);
+  border-top: 3px solid var(--orange);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.diary-film-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+}
+
+.diary-film-code {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.diary-film-rev {
+  font-size: 0.84rem;
+  color: var(--ink-light-muted);
+}
+
+.diary-film-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.diary-film-log {
+  font-size: 0.88rem;
+  color: var(--ink-light-muted);
+  line-height: 1.6;
+}
+
+.diary-film-ops {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--orange-glow);
+}
+
+.diary-h-progress {
+  margin-top: 28px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.diary-h-progress-fill {
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+}
+
+@media (max-width: 760px) {
+  .ch-3d-labels { grid-template-columns: repeat(2, 1fr); }
+  .diary-film-card { width: 290px; flex: 0 0 290px; }
+}
+
+/* ==========================================================================
+   ACT 0: VIGA-STYLE STEPPED MECHANICAL PRELOADER (0 -> 112%)
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg-dark);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+}
+
+.preloader-cable {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 44%;
+  background: linear-gradient(180deg, rgba(255, 82, 0, 0.1), var(--orange));
+  transform: translateX(-50%);
+}
+
+.preloader-center {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.preloader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.preloader-logo span {
+  color: var(--orange);
+}
+
+.preloader-sub {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--ink-light-muted);
+}
+
+.preloader-skip {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-light);
+  font-size: 0.85rem;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.preloader-skip:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.preloader-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 4vw, 52px) 24px;
+  gap: 24px;
+}
+
+.preloader-num {
+  font-family: var(--font-mono);
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+.preloader-stairs {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  align-items: end;
+  gap: 4px;
+  width: 52%;
+  height: 110px;
+}
+
+.stair {
+  background: var(--bg-light);
+  height: 100%;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+}
+
+/* ==========================================================================
+   FLOATING AGENCY NAV HUD
+   ========================================================================== */
+.hud-nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1360px, calc(100% - 32px));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 10px 18px;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.hud-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--orange);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hud-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.85rem;
+  color: var(--ink-light-muted);
+}
+
+.hud-links a {
+  transition: color 0.2s ease;
+}
+
+.hud-links a:hover {
+  color: #fff;
+}
+
+.hud-cta {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hud-cta:hover {
+  background: var(--orange-glow);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   ACT 1: THREE.JS 3D HERO + CARGO DOOR PORTAL ZOOM (VIGA 00:01 - 00:10)
+   ========================================================================== */
+.hero-3d-pin {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: var(--bg-light);
+  color: var(--ink-dark);
+  overflow: hidden;
+}
+
+#webgl-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px clamp(20px, 4vw, 56px) 34px;
+  pointer-events: none;
+}
+
+.hero-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-dept {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  max-width: 44ch;
+}
+
+.hero-scroll-pill {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.08);
+  color: var(--ink-dark);
+}
+
+.hero-giant-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(20px, 5vw, 72px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-word {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 12vw, 11.5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  color: var(--ink-dark);
+  user-select: none;
+}
+
+.hero-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.hero-summary {
+  max-width: 52ch;
+  font-size: 1.05rem;
+  color: var(--ink-dark);
+  background: rgba(243, 243, 239, 0.82);
+  backdrop-filter: blur(8px);
+  padding: 14px 18px;
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+}
+
+.hero-kpi-mini {
+  display: flex;
+  gap: 28px;
+  background: var(--bg-dark);
+  color: var(--ink-light);
+  padding: 14px 24px;
+  border-radius: 6px;
+  pointer-events: auto;
+}
+
+.hero-kpi-mini strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--orange);
+  line-height: 1.05;
+}
+
+.hero-kpi-mini span {
+  font-size: 0.78rem;
+  color: var(--ink-light-muted);
+}
+
+.portal-caption {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.portal-caption-inner {
+  color: #fff;
+  padding: 24px 36px;
+}
+
+.portal-caption-inner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5.2rem);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.portal-caption-inner p {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  color: var(--ink-light-muted);
+}
+
+/* ==========================================================================
+   ACT 2: FULL-SCREEN Q1 -> Q4 WAREHOUSE TRANSFORMATION (VIGA 00:11 - 00:27)
+   ========================================================================== */
+.warehouse-pin {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+.warehouse-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.warehouse-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+.warehouse-layer-q4 {
+  clip-path: inset(0 100% 0 0);
+}
+
+.warehouse-wipe-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--orange);
+  box-shadow: 0 0 28px var(--orange);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.warehouse-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 14, 0.58) 0%, rgba(10, 11, 14, 0.16) 45%, rgba(10, 11, 14, 0.78) 100%);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.warehouse-hud {
+  position: relative;
+  z-index: 8;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px clamp(20px, 4vw, 56px) 36px;
+}
+
+.warehouse-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.warehouse-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  max-width: 18ch;
+}
+
+.warehouse-big-counter {
+  text-align: right;
+}
+
+.warehouse-big-num {
+  font-family: var(--font-mono);
+  font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: #fff;
+}
+
+.warehouse-big-num span {
+  color: var(--orange);
+}
+
+.warehouse-big-sub {
+  font-size: 0.9rem;
+  color: var(--ink-light-muted);
+  margin-top: 6px;
+}
+
+.warehouse-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+/* VIGA 00:22-00:27 Bottom-Left Floating Progress Glass Card */
+.float-stage-card {
+  width: min(440px, 100%);
+  background: rgba(12, 14, 18, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--orange);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.float-stage-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--orange-glow);
+  margin-bottom: 6px;
+}
+
+.float-stage-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.float-stage-log {
+  font-size: 0.86rem;
+  color: var(--ink-light-muted);
+  margin-bottom: 12px;
+}
+
+.float-stage-bar {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.float-stage-fill {
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+}
+
+.warehouse-month-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.month-pill {
+  padding: 6px 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 14, 18, 0.65);
+  color: var(--ink-light-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.month-pill.is-active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   ACT 3: DYNAMIC KPI PROGRESS DRAWER + MARQUEE (VIGA 00:04 - 00:07)
+   ========================================================================== */
+.marquee-band {
+  background: var(--bg-dark-2);
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 2px solid var(--orange);
+  padding-block: 18px;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 54px;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.marquee-dash {
+  width: 20px;
+  height: 4px;
+  background: var(--orange);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.kpi-section {
+  background: var(--bg-dark);
+  padding-block: clamp(64px, 8vw, 110px);
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.sec-sub {
+  margin-top: 10px;
+  max-width: 58ch;
+  color: var(--ink-light-muted);
+  font-size: 0.98rem;
+}
+
+.btn-ghost {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--ink-light);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kpi-card {
+  background: var(--bg-dark-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  padding: 28px;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.kpi-card[data-active="true"] {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--ink-dark);
+}
+
+.kpi-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-card-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.kpi-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(255, 82, 0, 0.16);
+  color: var(--orange-glow);
+}
+
+.kpi-card[data-active="true"] .kpi-pill {
+  background: var(--bg-dark);
+  color: #fff;
+}
+
+.kpi-card-nums {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.kpi-big {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kpi-target {
+  font-size: 0.88rem;
+  color: var(--ink-light-muted);
+}
+
+.kpi-card[data-active="true"] .kpi-target,
+.kpi-card[data-active="true"] .kpi-desc {
+  color: rgba(12, 14, 18, 0.82);
+}
+
+.kpi-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.kpi-card[data-active="true"] .kpi-track {
+  background: rgba(12, 14, 18, 0.22);
+}
+
+.kpi-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.kpi-card[data-active="true"] .kpi-bar-fill {
+  background: var(--bg-dark);
+}
+
+.kpi-target-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+}
+
+.kpi-desc {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--ink-light-muted);
+}
+
+/* ==========================================================================
+   ACT 4: ORANGE IMPACT SHOWCASE + FLEET VISUAL + GIANT STAT STRIP (00:28-00:32)
+   ========================================================================== */
+.orange-showcase {
+  position: relative;
+  background: var(--orange);
+  color: var(--ink-dark);
+  overflow: hidden;
+  padding-block: clamp(64px, 8vw, 110px);
+}
+
+.orange-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.orange-mega {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.orange-lead {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  max-width: 46ch;
+}
+
+.orange-media {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.22);
+}
+
+.orange-media img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.fleet-showcase {
+  background: var(--bg-light);
+  color: var(--ink-dark);
+  padding-block: clamp(56px, 7vw, 96px);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.fleet-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.fleet-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.fleet-title span {
+  color: var(--orange);
+}
+
+.fleet-img-box {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-light-2);
+  margin-bottom: 40px;
+}
+
+.fleet-img-box img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.giant-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-light);
+}
+
+.giant-stat {
+  border-left: 1px solid var(--line-light);
+  padding-left: 24px;
+}
+
+.giant-stat:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.giant-stat-val {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.giant-stat-val.accent {
+  color: var(--orange);
+}
+
+.giant-stat-lbl {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   ACT 5: CLICKABLE Q1-Q4 PERFORMANCE CURVE THEATER
+   ========================================================================== */
+.curve-section {
+  background: var(--bg-dark);
+  color: var(--ink-light);
+  padding-block: clamp(64px, 8vw, 110px);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.curve-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--bg-dark-2);
+  border: 1px solid var(--line-dark);
+}
+
+.seg-btn {
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-light-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.seg-btn:hover {
+  color: #fff;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--orange);
+  color: #fff;
+}
+
+.curve-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.curve-card {
+  background: var(--bg-dark-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.curve-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+  color: var(--ink-light-muted);
+}
+
+.leg-dot {
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.curve-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.curve-readout {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: var(--bg-dark-3);
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.q-panel {
+  background: linear-gradient(160deg, var(--bg-dark-2), var(--bg-blueprint));
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.q-panel-pct {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.4rem);
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+  margin: 10px 0 22px;
+}
+
+.q-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.q-m-val {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.q-m-lbl {
+  font-size: 0.78rem;
+  color: var(--ink-light-muted);
+  margin-top: 2px;
+}
+
+.q-summary {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--ink-light-muted);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   ACT 6: VIGA 50/50 ORANGE & BLUEPRINT SPLIT — EXPANDABLE PROJECT CARDS
+   ========================================================================== */
+.split-projects {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+}
+
+.split-left {
+  background: var(--orange);
+  color: var(--ink-dark);
+  padding: clamp(48px, 6vw, 84px) clamp(24px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.split-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.split-sub {
+  margin-top: 16px;
+  font-size: 1rem;
+  max-width: 38ch;
+}
+
+.p-index-list {
+  display: grid;
+  gap: 10px;
+}
+
+.p-index-btn {
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(12, 14, 18, 0.3);
+  background: transparent;
+  color: var(--ink-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.p-index-btn:hover,
+.p-index-btn[aria-pressed="true"] {
+  background: var(--bg-dark);
+  color: #fff;
+  border-color: var(--bg-dark);
+}
+
+.split-right {
+  background: var(--bg-blueprint);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  padding: clamp(48px, 6vw, 84px) clamp(24px, 4vw, 52px);
+}
+
+.projects-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.proj-card {
+  background: rgba(12, 14, 18, 0.92);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.proj-card[data-open="true"] {
+  border-color: var(--orange);
+}
+
+.proj-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 22px 24px;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.proj-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.proj-code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--orange);
+  color: #fff;
+}
+
+.proj-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.proj-metric {
+  font-size: 0.88rem;
+  color: var(--ink-light-muted);
+}
+
+.proj-plus {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--line-dark);
+  font-size: 1.1rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.proj-card[data-open="true"] .proj-plus {
+  transform: rotate(45deg);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.proj-body {
+  padding: 0 24px 24px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.proj-body[hidden] {
+  display: none;
+}
+
+.proj-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 20px;
+}
+
+.proj-col h4 {
+  font-size: 0.84rem;
+  color: var(--orange-glow);
+  margin-bottom: 6px;
+}
+
+.proj-col p {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+.proj-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: var(--bg-dark-3);
+  border: 1px solid var(--line-dark);
+}
+
+/* ==========================================================================
+   ACT 7: DEEP DATA EXPLORER (CHANNELS, CAMPAIGNS, 30 SKUS, TEAM)
+   ========================================================================== */
+.data-section {
+  background: var(--bg-light);
+  color: var(--ink-dark);
+  padding-block: clamp(64px, 8vw, 110px);
+}
+
+.data-section .sec-sub {
+  color: var(--ink-muted);
+}
+
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--line-light);
+  margin-bottom: 28px;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--ink-dark);
+  border-bottom-color: var(--orange);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.field {
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line-light);
+  background: #fff;
+  font-size: 0.88rem;
+  color: var(--ink-dark);
+}
+
+.ch-bars {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.ch-row {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr) 135px;
+  gap: 16px;
+  align-items: center;
+}
+
+.ch-track {
+  height: 18px;
+  background: var(--bg-light-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ch-fill {
+  height: 100%;
+  background: var(--orange);
+}
+
+.ch-fill.alt {
+  background: var(--ink-dark);
+}
+
+.table-box {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--line-light);
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.tbl th,
+.tbl td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.tbl th {
+  background: var(--bg-light);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tbl tbody tr:hover {
+  background: #fafaf7;
+}
+
+.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tag-ok,
+.tag-warn,
+.tag-hot {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.tag-ok { background: #e0f5eb; color: #0e6b43; }
+.tag-warn { background: #fef1d8; color: #9c4a00; }
+.tag-hot { background: #ffe5d6; color: #b83700; }
+
+.diary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.diary-card {
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.diary-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+
+.diary-m { color: var(--orange-deep); font-weight: 700; }
+.diary-t { font-weight: 700; margin-bottom: 6px; }
+.diary-p { font-size: 0.86rem; color: var(--ink-muted); }
+
+/* ==========================================================================
+   ACT 8: FULL-BLEED ORANGE 2027 FINALE (VIGA 00:37)
+   ========================================================================== */
+.finale-section {
+  background: var(--orange);
+  color: var(--ink-dark);
+  padding-block: clamp(72px, 9vw, 120px);
+}
+
+.finale-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.finale-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.finale-sub {
+  font-size: 1.08rem;
+}
+
+.road-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.road-card {
+  background: var(--bg-dark);
+  color: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.road-num {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.road-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.road-desc {
+  font-size: 0.86rem;
+  color: var(--ink-light-muted);
+}
+
+.site-footer {
+  background: var(--bg-dark);
+  color: var(--ink-light-muted);
+  padding-block: 32px;
+  font-size: 0.85rem;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .hud-links { display: none; }
+  .orange-grid,
+  .curve-grid,
+  .split-projects,
+  .finale-head {
+    grid-template-columns: 1fr;
+  }
+  .road-grid { grid-template-columns: repeat(2, 1fr); }
+  .diary-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .kpi-grid,
+  .giant-stats,
+  .proj-cols,
+  .diary-grid,
+  .road-grid {
+    grid-template-columns: 1fr;
+  }
+  .giant-stat {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line-light);
+    padding-top: 16px;
+  }
+  .giant-stat:first-child { border-top: 0; padding-top: 0; }
+  .ch-row { grid-template-columns: 1fr; gap: 6px; }
+  .hero-giant-title { display: none; }
+}

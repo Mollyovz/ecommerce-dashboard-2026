@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo tổng kết vận hành TMĐT 2026 — Chi nhánh TP. Hồ Chí Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-laser" id="scroll-laser" aria-hidden="true"></div>
+  <div class="fx-cursor-dot" id="fx-cursor-dot" aria-hidden="true"></div>
+  <div class="fx-cursor-ring" id="fx-cursor-ring" aria-hidden="true"></div>
+  <!-- MÀN 0: MỞ MÀN ĐỌC TIẾN ĐỘ BẬC THANG (0% -> 112%) -->
+  <div class="preloader" id="preloader" aria-label="Đang khởi tạo báo cáo năm 2026">
+    <button type="button" class="preloader-skip" id="skip-preloader">Bỏ qua</button>
+    <div class="preloader-center">
+      <div class="preloader-cable" aria-hidden="true"></div>
+      <div>
+        <div class="preloader-logo">TMĐT <span>2026</span></div>
+        <div class="preloader-sub">Báo cáo thành tích vận hành thương mại điện tử — Chi nhánh TP. Hồ Chí Minh</div>
+      </div>
+    </div>
+    <div class="preloader-footer">
+      <div class="preloader-num tabular" id="preloader-num">0%</div>
+      <div class="preloader-stairs" id="preloader-stairs" aria-hidden="true">
+        <div class="stair"></div><div class="stair"></div><div class="stair"></div><div class="stair"></div><div class="stair"></div>
+        <div class="stair"></div><div class="stair"></div><div class="stair"></div><div class="stair"></div><div class="stair"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG NỔI -->
+  <header class="hud-nav">
+    <a class="hud-brand" href="#mo-man-3d">
+      <span class="hud-badge" aria-hidden="true">EC</span>
+      <span>TMĐT 2026</span>
+    </a>
+    <nav class="hud-links" aria-label="Điều hướng báo cáo">
+      <a href="#chuyen-doi-kho">Chuyển mình Q1–Q4</a>
+      <a href="#kpi-nam">Tiến độ KPI</a>
+      <a href="#bieu-do-quy">Đường cong Q1–Q4</a>
+      <a href="#du-an-noi-bat">Dự án trọng điểm</a>
+      <a href="#du-lieu-chi-tiet">Dữ liệu chi tiết</a>
+      <a href="#ke-hoach-2027">Kế hoạch 2027</a>
+    </nav>
+    <a class="hud-cta" href="#bieu-do-quy">Xem báo cáo quý</a>
+  </header>
+
+  <main>
+    <!-- MÀN 1: SÂN KHẤU 3D THREE.JS — CONTAINER MỞ CỬA & XUYÊN CỔNG -->
+    <section id="mo-man-3d" class="hero-3d-pin">
+      <div class="hero-giant-title" aria-hidden="true">
+        <span class="hero-word" id="hero-word-left">TMĐT</span>
+        <span class="hero-word" id="hero-word-right">2026</span>
+      </div>
+
+      <canvas id="webgl-hero" aria-label="Mô hình 3D kiện hàng vận hành thương mại điện tử 2026"></canvas>
+
+      <div class="hero-overlay" id="hero-overlay">
+        <div class="hero-top-row">
+          <p class="hero-dept">Chuyên viên vận hành thương mại điện tử — Phòng ban TMĐT, Chi nhánh TP. Hồ Chí Minh</p>
+          <span class="hero-scroll-pill">Cuộn xuống để mở kho dữ liệu 2026</span>
+        </div>
+
+        <div class="hero-bottom-row">
+          <p class="hero-summary">
+            Tổng kết vận hành năm 2026: đạt <strong>5.600 triệu VNĐ</strong> (112,0% mục tiêu), xử lý <strong>18.900 đơn hàng</strong> với tỷ lệ hoàn tất <strong>98,7%</strong> qua 5 kênh bán và 12 chiến dịch trọng điểm.
+          </p>
+          <div class="hero-kpi-mini">
+            <div><strong class="tabular">5.600 tr</strong><span>Doanh số thực tế</span></div>
+            <div><strong class="tabular">112,0%</strong><span>Hoàn thành KPI</span></div>
+            <div><strong class="tabular">98,7%</strong><span>Hoàn tất đơn</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-caption" id="portal-caption" aria-hidden="true">
+        <div class="portal-caption-inner">
+          <h2>BỨT PHÁ 12 THÁNG<br>TỪ KHỞI ĐỘNG ĐẾN MEGA SALE</h2>
+          <p>Tiếp tục cuộn để chứng kiến nhịp tăng trưởng từ 280 triệu (T1) lên 800 triệu VNĐ (T12)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN 2: TOÀN MÀN HÌNH CHUYỂN MÌNH VẬN HÀNH Q1 -> Q4 (CUỘN KÉO MÀN QUÉT) -->
+    <section id="chuyen-doi-kho" class="warehouse-pin" aria-label="Tiến trình tăng trưởng kho vận từ tháng 1 đến tháng 12">
+      <div class="warehouse-layer">
+        <img src="assets/warehouse-q1.jpg" id="wh-img-q1" alt="Kho vận thương mại điện tử giai đoạn khởi động Quý 1">
+      </div>
+      <div class="warehouse-layer warehouse-layer-q4" id="wh-layer-q4">
+        <img src="assets/warehouse-q4.jpg" id="wh-img-q4" alt="Kho vận thương mại điện tử cao điểm Mega Sale Quý 4">
+      </div>
+      <div class="warehouse-wipe-line" id="wh-wipe-line" aria-hidden="true"></div>
+      <div class="warehouse-vignette" aria-hidden="true"></div>
+
+      <div class="warehouse-hud">
+        <div class="warehouse-top">
+          <h2 class="warehouse-title" id="wh-title">Từ thiết lập chuẩn hóa Q1 đến bùng nổ Mega Sale Q4</h2>
+          <div class="warehouse-big-counter">
+            <div class="warehouse-big-num tabular" id="wh-big-num">280<span> tr</span></div>
+            <div class="warehouse-big-sub tabular" id="wh-big-sub">Tháng 1 (Quý 1) — 900 đơn hàng — Hoàn tất 98,1%</div>
+          </div>
+        </div>
+
+        <div class="warehouse-bottom">
+          <div class="float-stage-card">
+            <div class="float-stage-meta">
+              <span id="wh-float-month">Nhật ký Tháng 1</span>
+              <span id="wh-float-ops">Chuẩn hóa checklist đóng gói</span>
+            </div>
+            <div class="float-stage-title" id="wh-float-title">Khởi động kế hoạch năm</div>
+            <p class="float-stage-log" id="wh-float-log">Rà soát danh mục 30 SKU, thiết lập bảng theo dõi nguồn dữ liệu chung và chạy Tết Khởi Đầu.</p>
+            <div class="float-stage-bar">
+              <div class="float-stage-fill" id="wh-float-fill"></div>
+            </div>
+          </div>
+
+          <div class="warehouse-month-pills" id="wh-month-pills" aria-label="Chọn nhanh tháng"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DẢI CHẠY CHỈ SỐ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dash"></span>5.600 TRIỆU VNĐ DOANH SỐ</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>112,0% MỤC TIÊU NĂM</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>18.900 ĐƠN HÀNG</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>5.200 KHÁCH HÀNG MỚI</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>98,7% HOÀN TẤT ĐƠN</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>12 CHIẾN DỊCH TRỌNG ĐIỂM</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>5.600 TRIỆU VNĐ DOANH SỐ</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>112,0% MỤC TIÊU NĂM</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>18.900 ĐƠN HÀNG</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>5.200 KHÁCH HÀNG MỚI</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>98,7% HOÀN TẤT ĐƠN</span>
+        <span class="marquee-item"><span class="marquee-dash"></span>12 CHIẾN DỊCH TRỌNG ĐIỂM</span>
+      </div>
+    </div>
+
+    <!-- MÀN 3: THANH TIẾN ĐỘ KPI ĐỘNG -->
+    <section id="kpi-nam" class="kpi-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Tiến độ hoàn thành KPI năm 2026</h2>
+            <p class="sec-sub">Tất cả 4 nhóm chỉ tiêu trọng yếu đều vượt kế hoạch năm. Nhấp từng thẻ để bật chế độ nổi bật cam hoặc chạy lại hiệu ứng tiến độ.</p>
+          </div>
+          <button type="button" class="btn-ghost" id="replay-kpi-btn">Chạy lại thanh tiến độ</button>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+      </div>
+    </section>
+
+    <!-- MÀN 4A: SÂN KHẤU CAM CÔNG NGHIỆP (THEO NHỊP 00:28) -->
+    <section class="orange-showcase">
+      <div class="wrap orange-grid">
+        <div>
+          <h2 class="orange-mega">VẬN HÀNH<br>SẴN SÀNG<br>CAO ĐIỂM.</h2>
+          <p class="orange-lead">Trong cao điểm 11.11 và 12.12, sản lượng đơn tăng gấp 3,2 lần so với đầu năm nhưng tỷ lệ hoàn tất vẫn nâng lên 99,2% – 99,3%, tỷ lệ hoàn/đổi giảm xuống mức thấp nhất năm 1,9%.</p>
+        </div>
+        <div class="orange-media">
+          <img src="assets/orange-loader.jpg" alt="Thiết bị nâng hạ kho vận thương mại điện tử màu cam đen">
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN 4B: ĐỘI NGŨ & NĂNG LỰC GIAO VẬN + DẢI 4 SỐ ĐẠI CỠ (THEO NHỊP 00:30 - 00:32) -->
+    <section class="fleet-showcase">
+      <div class="wrap">
+        <div class="fleet-header">
+          <h2 class="fleet-title">5 KÊNH ĐỒNG BỘ.<br><span>30 SKU CHỦ LỰC.</span></h2>
+          <p style="max-width: 44ch; color: var(--ink-muted);">Phối hợp đồng nhất từ quản trị tồn kho, nội dung gian hàng, phản hồi Zalo đến giao nhận đa kênh tại TP. Hồ Chí Minh.</p>
+        </div>
+        <div class="fleet-img-box">
+          <img src="assets/fleet-truck.jpg" alt="Xe tải giao nhận thương mại điện tử phong cách công nghiệp đen cam">
+        </div>
+        <div class="giant-stats">
+          <div class="giant-stat">
+            <div class="giant-stat-val tabular" data-giant-target="30">30</div>
+            <div class="giant-stat-lbl">SKU theo dõi doanh số và tồn kho</div>
+          </div>
+          <div class="giant-stat">
+            <div class="giant-stat-val tabular" data-giant-target="12">12</div>
+            <div class="giant-stat-lbl">Chiến dịch trọng điểm (KPI &gt;= 3)</div>
+          </div>
+          <div class="giant-stat">
+            <div class="giant-stat-val tabular" data-giant-target="5">5</div>
+            <div class="giant-stat-lbl">Nhân sự vận hành đạt 100% đầu việc</div>
+          </div>
+          <div class="giant-stat">
+            <div class="giant-stat-val accent tabular" data-giant-target="5600">5.600</div>
+            <div class="giant-stat-lbl">Triệu VNĐ doanh số (112,0% KPI)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN 5: ĐƯỜNG CONG HIỆU SUẤT Q1–Q4 CÓ THỂ NHẤP CHUYỂN ĐỔI -->
+    <section id="bieu-do-quy" class="curve-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Đường cong hiệu suất theo quý (Q1–Q4)</h2>
+            <p class="sec-sub">Nhấp chọn từng quý hoặc cả năm để chuyển đổi đường cong đối chiếu thực tế với mục tiêu, đơn hàng và tỷ lệ hoàn tất vận hành.</p>
+          </div>
+        </div>
+
+        <div class="curve-controls">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div class="seg-group" role="group" aria-label="Chọn kỳ báo cáo">
+              <button type="button" class="seg-btn" data-quarter="ALL" aria-pressed="true">Cả năm</button>
+              <button type="button" class="seg-btn" data-quarter="Q1" aria-pressed="false">Quý 1</button>
+              <button type="button" class="seg-btn" data-quarter="Q2" aria-pressed="false">Quý 2</button>
+              <button type="button" class="seg-btn" data-quarter="Q3" aria-pressed="false">Quý 3</button>
+              <button type="button" class="seg-btn" data-quarter="Q4" aria-pressed="false">Quý 4</button>
+            </div>
+            <button type="button" class="btn-ghost" id="curve-autoplay-btn" data-cursor="Chạy">Trình chiếu Q1–Q4</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Chọn chỉ số hiển thị">
+            <button type="button" class="seg-btn" data-metric="revenue" aria-pressed="true">Doanh số và mục tiêu</button>
+            <button type="button" class="seg-btn" data-metric="orders" aria-pressed="false">Đơn hàng và khách mới</button>
+            <button type="button" class="seg-btn" data-metric="fulfillment" aria-pressed="false">Tỷ lệ hoàn tất đơn</button>
+          </div>
+        </div>
+
+        <div class="curve-grid">
+          <div class="curve-card">
+            <div class="curve-legend" id="curve-legend"></div>
+            <svg class="curve-svg" id="curve-svg" viewBox="0 0 720 300" role="img" aria-label="Biểu đồ đường hiệu suất theo tháng và quý"></svg>
+            <div class="curve-readout" id="curve-readout" aria-live="polite"></div>
+          </div>
+
+          <aside class="q-panel" aria-label="Tổng hợp chỉ số kỳ đang chọn">
+            <div>
+              <h3 id="q-title" style="font-size: 1.35rem;">Cả năm 2026</h3>
+              <div class="q-panel-pct tabular" id="q-pct">112,0%</div>
+              <div class="q-metrics">
+                <div><div class="q-m-val tabular" id="q-actual">5.600 tr</div><div class="q-m-lbl">Doanh số thực tế</div></div>
+                <div><div class="q-m-val tabular" id="q-target">5.000 tr</div><div class="q-m-lbl">Mục tiêu kế hoạch</div></div>
+                <div><div class="q-m-val tabular" id="q-orders">18.900</div><div class="q-m-lbl">Tổng đơn hàng</div></div>
+                <div><div class="q-m-val tabular" id="q-new">5.200</div><div class="q-m-lbl">Khách hàng mới</div></div>
+              </div>
+            </div>
+            <p class="q-summary" id="q-summary"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN 6: CHIA ĐÔI CAM / BẢN VẼ XANH ĐEN — THẺ DỰ ÁN TRỌNG ĐIỂM MỞ RỘNG -->
+    <section id="du-an-noi-bat" class="split-projects" aria-label="Các dự án và đóng góp nổi bật năm 2026">
+      <div class="split-left">
+        <div>
+          <h2 class="split-title">DỰ ÁN<br>TRỌNG<br>ĐIỂM</h2>
+          <p class="split-sub">Năm dự án cải tiến vận hành cốt lõi tạo bước nhảy doanh số Q3–Q4 và chuẩn hóa toàn bộ quy trình TMĐT năm 2026.</p>
+        </div>
+        <div class="p-index-list" id="p-index-list"></div>
+        <div>
+          <button type="button" class="p-index-btn" id="toggle-all-projects" style="justify-content: center;">Mở rộng tất cả</button>
+        </div>
+      </div>
+
+      <div class="split-right">
+        <div class="projects-stack" id="projects-stack"></div>
+      </div>
+    </section>
+
+    <!-- MÀN 7: KHO DỮ LIỆU CHI TIẾT 4 NHÓM -->
+    <section id="du-lieu-chi-tiet" class="data-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Phân tích dữ liệu vận hành chi tiết</h2>
+            <p class="sec-sub">Toàn bộ dữ liệu từ 5 kênh bán hàng, 12 chiến dịch trọng điểm, 30 SKU theo dõi, 5 thành viên đội ngũ và nhật ký công việc 12 tháng.</p>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Nhóm dữ liệu chi tiết">
+          <button type="button" class="tab-btn" role="tab" data-tab="channels" aria-selected="true">Kênh bán hàng (5)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="campaigns" aria-selected="false">Chiến dịch trọng điểm (12)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="false">Danh mục sản phẩm (30 SKU)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="team" aria-selected="false">Đội ngũ và nhật ký 12 tháng</button>
+        </div>
+
+        <div class="tab-panel" data-panel="channels">
+          <div class="ch-3d-stage" data-cursor="Xoay 3D">
+            <div class="ch-3d-hud">
+              <strong>Mô hình 3D tỷ trọng doanh số 5 kênh bán hàng</strong>
+              <span class="ch-3d-hint">Kéo chuột để xoay góc nhìn 3D</span>
+            </div>
+            <canvas id="webgl-channels" aria-label="Biểu đồ 3D doanh số 5 kênh bán hàng"></canvas>
+            <div class="ch-3d-labels" id="ch-3d-labels"></div>
+          </div>
+          <div class="ch-bars" id="channel-bars"></div>
+          <div class="table-box">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Kênh bán hàng</th>
+                  <th>Loại kênh</th>
+                  <th class="num">Doanh số (Triệu VNĐ)</th>
+                  <th class="num">Đơn hàng</th>
+                  <th class="num">Khách mới</th>
+                  <th class="num">Hoàn tất đơn</th>
+                  <th class="num">Chuyển đổi</th>
+                  <th>Định hướng vận hành</th>
+                </tr>
+              </thead>
+              <tbody id="channel-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="campaigns" hidden>
+          <div class="filter-bar">
+            <label for="campaign-filter">Lọc đánh giá chiến dịch:</label>
+            <select id="campaign-filter" class="field">
+              <option value="ALL">Tất cả 12 chiến dịch</option>
+              <option value="Vượt">Vượt mục tiêu (7)</option>
+              <option value="Đạt">Đạt mục tiêu (5)</option>
+            </select>
+          </div>
+          <div class="table-box">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Tên chiến dịch</th>
+                  <th>Tháng</th>
+                  <th>Hoạt động chính</th>
+                  <th class="num">Doanh số quy gán (tr)</th>
+                  <th class="num">Chi phí (tr)</th>
+                  <th class="num">ROAS</th>
+                  <th class="num">Chuyển đổi</th>
+                  <th>Đánh giá</th>
+                </tr>
+              </thead>
+              <tbody id="campaign-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="products" hidden>
+          <div class="filter-bar">
+            <input type="search" id="sku-search" class="field" style="min-width: 250px;" placeholder="Tìm tên sản phẩm hoặc mã SKU...">
+            <select id="sku-category" class="field">
+              <option value="ALL">Tất cả danh mục</option>
+            </select>
+            <span class="tabular" id="sku-count" style="font-size: 0.88rem; color: var(--ink-muted);"></span>
+          </div>
+          <div class="table-box">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Tên sản phẩm</th>
+                  <th>Danh mục</th>
+                  <th class="num">Doanh số (tr)</th>
+                  <th class="num">Đơn hàng</th>
+                  <th class="num">Tỷ trọng</th>
+                  <th class="num">Hoàn/đổi</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="sku-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="team" hidden>
+          <div class="table-box">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Vai trò</th>
+                  <th>Phạm vi công việc</th>
+                  <th class="num">Đầu việc</th>
+                  <th class="num">Hoàn thành</th>
+                  <th>Đóng góp nổi bật</th>
+                  <th>Đánh giá</th>
+                </tr>
+              </thead>
+              <tbody id="team-tbody"></tbody>
+            </table>
+          </div>
+          <h3 style="margin-top: 32px; font-family: var(--font-display); font-size: 1.4rem;">Nhật ký công việc theo tháng (T1–T12)</h3>
+          <div class="diary-grid" id="diary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN 7B: NHẬT KÝ CÔNG VIỆC 12 THÁNG — DẢI CUỘN NGANG -->
+    <section id="nhat-ky-ngang" class="diary-h-section" aria-label="Dải cuộn ngang nhật ký công việc 12 tháng">
+      <div class="diary-h-pin">
+        <div class="wrap">
+          <div class="diary-h-head">
+            <div>
+              <h2 class="sec-title">Nhật ký vận hành 12 tháng</h2>
+              <p class="sec-sub">Cuộn xuống để trượt ngang qua từng dấu mốc triển khai thực tế từ Tháng 1 đến Tháng 12 năm 2026.</p>
+            </div>
+            <span class="diary-h-counter tabular" id="diary-h-counter">Tháng 1 / 12</span>
+          </div>
+        </div>
+
+        <div class="diary-h-viewport">
+          <div class="diary-h-track" id="diary-h-track"></div>
+        </div>
+
+        <div class="wrap">
+          <div class="diary-h-progress">
+            <div class="diary-h-progress-fill" id="diary-h-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN 8: KẾT MÀN CAM TOÀN MÀN HÌNH — KẾ HOẠCH 2027 -->
+    <section id="ke-hoach-2027" class="finale-section">
+      <div class="wrap">
+        <div class="finale-head">
+          <h2 class="finale-title">SẴN SÀNG BỨT PHÁ<br>NĂM 2027?</h2>
+          <p class="finale-sub">Năm hướng ưu tiên chuyển hóa kinh nghiệm vận hành năm 2026 thành tăng trưởng bền vững cho phòng thương mại điện tử.</p>
+        </div>
+        <div class="road-grid" id="road-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Báo cáo nội bộ phòng TMĐT — Chi nhánh TP. Hồ Chí Minh, năm 2026.</span>
+      <span>Các mốc tổng năm và tổng quý được neo theo số liệu đầu vào; bảng chi tiết theo tháng, SKU, kênh và chiến dịch là dữ liệu mô phỏng phục vụ trình bày dashboard.</span>
+    </div>
+  </footer>
+
+  <!-- Thư viện đồ họa 3D & chuyển động cuộn mượt -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

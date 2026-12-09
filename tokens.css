@@ -1,0 +1,76 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: VIGA-Commerce-Scrollytelling · contrast: pass · data: real-from-upload · v2.0.0 */
+/* critique: full VIGA-inspired scrollytelling architecture (stepped preloader, hoist hero, dark KPI drawer, sticky 12-month growth stage, Q1-Q4 curve theater, 50-50 orange/black project blueprint, orange 2027 finale) */
+
+:root {
+  /* Palette: architectural light paper, deep obsidian, vivid industrial signal orange */
+  --color-paper: #f2f2ee;
+  --color-paper-2: #e7e7e0;
+  --color-paper-3: #d9d9d0;
+  --color-surface: #ffffff;
+  --color-dark: #0c0e12;
+  --color-dark-2: #14171e;
+  --color-dark-3: #1e232d;
+  --color-blueprint: #0e131b;
+  --color-ink: #0f1116;
+  --color-ink-2: #383e4a;
+  --color-muted: #5a6270;
+  --color-ink-on-dark: #f4f4f0;
+  --color-muted-on-dark: #9ba3b2;
+  --color-rule: #d4d4cb;
+  --color-rule-dark: #262c37;
+  --color-grid-light: #e2e2da;
+  --color-grid-dark: #1b222e;
+
+  /* Vivid signal orange + lightness ramp */
+  --color-accent: #ff5500;
+  --color-accent-hover: #e34a00;
+  --color-accent-deep: #b83800;
+  --color-accent-soft: #ff7e3d;
+  --color-accent-pale: #ffe7d9;
+  --color-accent-ink: #ffffff;
+  --color-ink-on-accent: #0c0e12;
+
+  /* Semantic badges */
+  --color-ok: #127349;
+  --color-ok-bg: #e1f4eb;
+  --color-warn: #a64b00;
+  --color-warn-bg: #fef1d8;
+  --color-focus: #ff5500;
+
+  /* Vietnamese-ready display + body + tabular mono */
+  --font-display: "Space Grotesk", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 3rem;
+  --text-mega: clamp(3rem, 7.5vw, 6.25rem);
+  --text-giant: clamp(3.25rem, 6.5vw, 5.25rem);
+
+  /* Spacing & geometry */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3.25rem;
+  --space-8: 5rem;
+  --container-max: 1340px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 260ms;
+  --dur-med: 520ms;
+  --dur-slow: 820ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
